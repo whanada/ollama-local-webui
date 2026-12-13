@@ -1,0 +1,17 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:slim
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      HOST: 127.0.0.1
+      PORT: "3000"
+      WEBUI_URL: http://127.0.0.1:3000
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?Generate WEBUI_SECRET_KEY in .env}
+      OLLAMA_BASE_URL: http://127.0.0.1:11434
+      ENABLE_OPENAI_API: "false"
+    volumes:
+      - webui-data:/app/backend/data
+
+volumes:
+  webui-data:
